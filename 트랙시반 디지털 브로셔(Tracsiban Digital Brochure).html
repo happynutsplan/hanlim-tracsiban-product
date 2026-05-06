@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고위험 산모 분만 관리 전략 | 트랙시반 & 한림카베토신</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+        
+        body { 
+            font-family: 'Noto Sans KR', sans-serif; 
+            word-break: keep-all;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        :root {
+            --primary-purple: #8b5cf6;
+            --primary-pink: #ec4899;
+            --theme-dark: #4c1d95;
+        }
+
+        .gradient-hero { background: linear-gradient(135deg, #4c1d95 0%, #831843 100%); }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+        .section-dot { height: 10px; width: 10px; background-color: #ec4899; border-radius: 50%; display: inline-block; margin-right: 12px; box-shadow: 0 0 8px rgba(236, 72, 153, 0.5); }
+        
+        .modal { 
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            inset: 0; 
+            background: rgba(15, 23, 42, 0.75); 
+            backdrop-filter: blur(8px); 
+            transition: opacity 0.3s ease;
+        }
+        .modal-content { max-height: 90vh; overflow-y: auto; }
+        
+        .table-highlight { background-color: #fdf2f8; border: 2px solid #ec4899 !important; font-weight: 700; }
+        
+        .btn-theme-main { 
+            background: linear-gradient(to right, #7c3aed, #db2777); 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .btn-theme-main:hover { 
+            filter: brightness(1.1); 
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(124, 58, 237, 0.4);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* Animation Keyframes */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes pulse-soft {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .animate-fade-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-floating { animation: floating 3s ease-in-out infinite; }
+        .animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+        
+        /* Stagger delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Hero Section -->
+    <header class="relative gradient-hero text-white py-24 px-6 text-center overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <circle cx="10" cy="20" r="15" fill="white" class="animate-pulse-soft" />
+                <circle cx="90" cy="80" r="20" fill="white" class="animate-floating" />
+            </svg>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto animate-fade-up">
+            <h1 class="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tight pt-10">
+                고위험 조산 산모 관리를 위한<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-purple-200">최적의 치료 전략, 트랙시반</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-purple-100 font-light max-w-2xl mx-auto opacity-0 animate-fade-up [animation-delay:400ms]">
+                안전한 분만 시점을 확보하기 위한<br class="md:hidden"> 임상적 신뢰와 전략적 선택
+            </p>
+        </div>
+    </header>
+
+    <!-- Section 1: Clinical Reality -->
+    <section class="py-20 px-6 max-w-7xl mx-auto overflow-hidden">
+        <div class="flex items-center mb-10 reveal">
+            <span class="section-dot"></span>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">임상 현장의 변화: 고위험 산모의 급증</h2>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-4 space-y-6">
+                <p class="text-lg leading-relaxed text-slate-600 font-medium text-left reveal delay-100">
+                    국내 고령 임신(35세 이상)의 비중이 급격히 증가함에 따라 고위험군 관리가 분만 현장의 새로운 표준(Standard)이 되었습니다.
+                </p>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-2xl card-shadow border-l-4 border-purple-500 transition-all hover:scale-[1.05] hover:shadow-xl reveal delay-200">
+                        <h4 class="font-bold text-purple-700 text-lg mb-2">고위험군 케이스의 일상화</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed text-left">단순 조산을 넘어 대사 질환 및 심혈관 기저질환을 동반한 산모가 실제 분만 현장의 주류를 형성하고 있습니다.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl card-shadow border-l-4 border-pink-500 transition-all hover:scale-[1.05] hover:shadow-xl reveal delay-300">
+                        <h4 class="font-bold text-pink-700 text-lg mb-2">약제 선택의 안전성 강조</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed text-left">전신 부작용(빈맥, 저혈압, 고혈당) 우려가 적은 Atosiban은 고위험 산모에게 가장 우선적으로 고려되는 대안입니다.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistics Table -->
+            <div class="lg:col-span-8 bg-white p-4 md:p-8 rounded-3xl card-shadow border border-slate-100 reveal delay-400">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-2">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 text-left">2024년 지역별·연령별 분만 통계 (HIRA)</h3>
+                        <p class="text-xs text-slate-400 text-left">건강보험심사평가원 공개 데이터 기준 (단위: 명)</p>
+                    </div>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-[12px] text-center border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                <th class="py-4 px-2 font-bold border-r border-slate-200">구분</th>
+                                <th class="py-4 px-2 border-r border-slate-200">강원</th>
+                                <th class="py-4 px-2 border-r border-slate-200 bg-purple-50/50 text-purple-900">경기권</th>
+                                <th class="py-4 px-2 border-r border-slate-200">경상권</th>
+                                <th class="py-4 px-2 border-r border-slate-200">전라권</th>
+                                <th class="py-4 px-2 border-r border-slate-200">충청권</th>
+                                <th class="py-4 px-2 border-r border-slate-200 bg-purple-50/50 text-purple-900">서울</th>
+                                <th class="py-4 px-2 border-r border-slate-200">제주</th>
+                                <th class="py-4 px-2 font-black text-purple-800 bg-purple-100/30">총합계</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-600">
+                            <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                                <td class="py-3 px-2 bg-slate-50/50 font-bold border-r border-slate-200">19세 이하</td>
+                                <td class="py-3 px-2">19</td> <td class="py-3 px-2">153</td> <td class="py-3 px-2">99</td> <td class="py-3 px-2">76</td> <td class="py-3 px-2">52</td> <td class="py-3 px-2">46</td> <td class="py-3 px-2">11</td>
+                                <td class="py-3 px-2 font-bold">456</td>
+                            </tr>
+                            <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                                <td class="py-3 px-2 bg-slate-50/50 font-bold border-r border-slate-200">20~29세</td>
+                                <td class="py-3 px-2">1,505</td> <td class="py-3 px-2">13,410</td> <td class="py-3 px-2">9,357</td> <td class="py-3 px-2">4,562</td> <td class="py-3 px-2">5,628</td> <td class="py-3 px-2">4,861</td> <td class="py-3 px-2">618</td>
+                                <td class="py-3 px-2 font-bold">39,941</td>
+                            </tr>
+                            <tr class="table-highlight border-pink-200">
+                                <td class="py-3 px-2 bg-pink-50 border-r border-pink-200">30~39세</td>
+                                <td class="py-3 px-2">4,572</td> <td class="py-3 px-2">62,559</td> <td class="py-3 px-2">38,920</td> <td class="py-3 px-2">14,980</td> <td class="py-3 px-2">19,025</td> <td class="py-3 px-2">39,809</td> <td class="py-3 px-2">2,220</td>
+                                <td class="py-3 px-2 text-pink-600 font-black">182,085</td>
+                            </tr>
+                            <tr class="border-b border-slate-100 hover:bg-slate-50 transition">
+                                <td class="py-3 px-2 bg-slate-50/50 font-bold border-r border-slate-200">40~49세</td>
+                                <td class="py-3 px-2">363</td> <td class="py-3 px-2">4,981</td> <td class="py-3 px-2">4,716</td> <td class="py-3 px-2">1,143</td> <td class="py-3 px-2">1,333</td> <td class="py-3 px-2">3,957</td> <td class="py-3 px-2">211</td>
+                                <td class="py-3 px-2 font-bold">14,989</td>
+                            </tr>
+                            <tr class="bg-purple-900 font-black text-white">
+                                <td class="py-4 px-2 border-r border-purple-800">총합계</td>
+                                <td class="py-4 px-2">6,459</td> <td class="py-4 px-2 text-pink-300 font-bold">81,105</td> <td class="py-4 px-2">53,094</td> <td class="py-4 px-2">20,761</td> <td class="py-4 px-2">26,039</td> <td class="py-4 px-2 text-pink-300 font-bold">48,681</td> <td class="py-4 px-2">3,060</td>
+                                <td class="py-4 px-2 bg-pink-600">237,484</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-6 p-4 bg-pink-50 rounded-xl border border-pink-100 text-left transition-transform hover:scale-[1.01]">
+                    <p class="text-[13px] text-pink-800 font-bold flex items-start">
+                        <span class="mr-2 text-lg leading-none animate-pulse">💡</span> 
+                        <span>30대 연령대가 전체 분만의 약 77%를 차지합니다. 고령 산모 비율이 높아짐에 따라 전신 부작용 관리가 임상 성패를 결정짓는 핵심 요소입니다.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Why Atosiban? -->
+    <section class="py-24 px-6 bg-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-3xl md:text-5xl font-black mb-6 tracking-tight text-center">Atosiban(트랙시반): <span class="text-pink-400">The Gold Standard</span></h2>
+                <p class="text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed text-center">부작용 우려를 최소화하며 분만 시점을 조율하는 최적의 선택</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-10">
+                    <div class="group flex items-start reveal delay-100">
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-700 h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 mr-6 font-black text-xl shadow-lg group-hover:scale-110 transition-transform">1</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-3 text-purple-300 text-left">높은 선택적 수용체 차단</h4>
+                            <p class="text-slate-400 leading-relaxed text-lg text-left">자궁 내 옥시토신 수용체에만 타겟팅하여, 베타-아드레날린 수용체 자극으로 인한 전신 떨림이나 빈맥 증상을 차단합니다.</p>
+                        </div>
+                    </div>
+                    <div class="group flex items-start reveal delay-200">
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-700 h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 mr-6 font-black text-xl shadow-lg group-hover:scale-110 transition-transform">2</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-3 text-purple-300 text-left">우수한 혈역학적 안정성</h4>
+                            <p class="text-slate-400 leading-relaxed text-lg text-left">심박수 및 혈압 변화가 거의 없어 고혈압, 부정맥 등 심혈관 기저질환 산모에게도 안정적인 투여가 가능합니다.</p>
+                        </div>
+                    </div>
+                    <div class="group flex items-start reveal delay-300">
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-700 h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 mr-6 font-black text-xl shadow-lg group-hover:scale-110 transition-transform">3</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-3 text-purple-300 text-left">검증된 임상적 내약성</h4>
+                            <p class="text-slate-400 leading-relaxed text-lg text-left">다태임신, 자간전증 의심 산모 등 전신 컨디션 관리가 까다로운 케이스에서 타 약제 대비 압도적인 내약성을 보입니다.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/5 rounded-3xl p-10 backdrop-blur-md border border-white/10 shadow-2xl reveal delay-400 hover:border-pink-500/50 transition-colors">
+                    <h5 class="text-2xl font-bold mb-6 text-pink-300 text-left">"고위험 산모 관리에 최적화된 기전"</h5>
+                    <p class="text-slate-300 italic text-lg leading-relaxed text-left pl-4 border-l-2 border-pink-500/30">
+                        "영국 산부인과학회(RCOG) 가이드라인 등에서 조산 산모 관리에 Atosiban을 주요하게 권고하고 있습니다. 특히 기저 질환이 있는 고령 산모에게는 부작용 위험이 낮은 Atosiban을 우선적으로 고려해야 합니다."
+                    </p>
+                    <div class="pt-8 mt-8 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-sm font-bold text-pink-400 animate-pulse-soft">Atosiban (트랙시반)</span>
+                        <span class="text-[11px] text-slate-500 text-right">Beta-agonist의 불안함을<br>가장 확실하게 보완합니다.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Transition to PPH Care -->
+    <section class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="bg-white p-8 md:p-16 rounded-[3rem] flex flex-col lg:flex-row items-center gap-16 border border-slate-100 card-shadow overflow-hidden relative reveal">
+            <div class="lg:w-3/5 relative z-10 text-left">
+                <span class="bg-purple-100 text-purple-700 text-[10px] font-black px-2 py-0.5 rounded uppercase mb-6 inline-block">Comprehensive Care</span>
+                <h3 class="text-3xl md:text-4xl font-black mb-6 text-slate-900 leading-tight text-left">관리의 마무리: <br><span class="text-pink-600 underline decoration-pink-100 decoration-8 underline-offset-4">분만 후 출혈 위험 예방</span></h3>
+                <p class="text-slate-600 mb-10 text-lg leading-relaxed text-left">
+                    고위험 산모의 상당수가 제왕절개(C/S)를 통해 분만하며, 이 과정에서 발생하는 자궁 무력증과 산후 출혈(PPH)은 예방적 관리가 매우 중요합니다.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-6 mb-10">
+                    <div class="bg-purple-50 px-6 py-4 rounded-2xl border border-purple-100 flex-1 text-center transition-all hover:shadow-md hover:-translate-y-1">
+                        <div class="text-[10px] text-purple-400 font-bold mb-1 text-center">조산 관리</div>
+                        <div class="text-purple-900 font-black text-center">트랙시반</div>
+                    </div>
+                    <div class="text-pink-300 text-2xl font-bold animate-pulse">▶</div>
+                    <div class="bg-pink-50 px-6 py-4 rounded-2xl border border-pink-100 flex-1 text-center transition-all hover:shadow-md hover:-translate-y-1">
+                        <div class="text-[10px] text-pink-400 font-bold mb-1 text-center">산후 출혈 예방</div>
+                        <div class="text-pink-900 font-black italic text-center">한림카베토신</div>
+                    </div>
+                </div>
+                
+                <p class="text-xl font-bold text-slate-800 text-left">
+                    트랙시반으로 지켜낸 <span class="text-purple-600">안전한 주수</span>,<br class="md:hidden"> 
+                    <span class="text-pink-600 underline decoration-pink-200 decoration-4">한림카베토신</span>으로 완벽하게 마무리하십시오.
+                </p>
+            </div>
+            
+            <div class="lg:w-2/5 w-full bg-slate-50 p-10 rounded-[2.5rem] card-shadow text-center border border-slate-200 animate-floating">
+                <div class="text-xs font-black text-pink-500 mb-3 uppercase tracking-[0.2em] text-center">Postpartum Care</div>
+                <div class="text-3xl font-black text-purple-900 leading-tight mb-6 text-center">단 1회 투여로<br>강력한 효과</div>
+                <div class="h-1.5 w-16 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto mb-8 rounded-full"></div>
+                <p class="text-2xl font-black text-slate-800 text-center">한림카베토신 주</p>
+                <p class="text-sm font-medium text-slate-400 italic mt-2 text-center">Single-dose Solution for C/S</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 py-20 px-6 border-t border-slate-200 text-center">
+        <div class="max-w-4xl mx-auto reveal">
+            <h2 class="text-2xl md:text-3xl font-black mb-6 text-slate-900 leading-snug">고위험 산모를 위한 최선의 솔루션</h2>
+            <p class="text-slate-500 mb-12 text-lg text-center">
+                현장 상황에 맞는 안전한 약제 선택이 건강한 출산을 만듭니다.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6 mb-16">
+                <button onclick="openModal('modal-atosiban')" class="btn-theme-main text-white px-10 py-5 rounded-2xl font-black text-lg shadow-xl">처방 및 보험 가이드</button>
+                <button onclick="openModal('modal-support')" class="bg-slate-900 text-white px-10 py-5 rounded-2xl font-black text-lg hover:bg-black transition shadow-xl hover:-translate-y-1">의료비 지원 안내</button>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed font-medium text-center">
+                본 정보는 의료 보건 전문인 전용 학술 자료입니다. 임의 배포 및 전재를 금합니다.<br>
+                © HANLIM PHARM, CO., LTD. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal 1: 이전 버전 상세 가이드 적용 -->
+    <div id="modal-atosiban" class="modal" onclick="handleOutsideClick(event, 'modal-atosiban')">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-3xl w-full max-w-4xl shadow-2xl relative border border-slate-100 overflow-hidden transform scale-95 transition-transform duration-300">
+                <button onclick="closeModal('modal-atosiban')" class="absolute top-6 right-6 text-slate-300 hover:text-pink-600 text-4xl leading-none z-50 transition">&times;</button>
+                
+                <div class="p-8 md:p-12 modal-content text-left">
+                    <div class="mb-10 text-left">
+                        <span class="bg-pink-100 text-pink-700 text-[11px] font-black px-3 py-1 rounded-full mb-4 inline-block">Insurance News</span>
+                        <h3 class="text-3xl font-black text-slate-900 mb-2 text-left">트랙시반(Atosiban) 보험 급여 안내</h3>
+                        <p class="text-pink-600 font-black text-lg text-left">📢 1차 약제 처방 가능 (세부인정기준 삭제)</p>
+                    </div>
+                    
+                    <div class="space-y-10 text-slate-700">
+                        <div class="bg-purple-50 p-6 rounded-2xl border border-purple-100">
+                            <p class="text-sm font-bold text-purple-900 leading-relaxed italic text-left">
+                                "보건복지부 고시: Atosiban 주사제 세부인정 기준 삭제로 효능·효과 충족 시 1차 약제로 즉시 사용 가능"
+                            </p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-10">
+                            <div>
+                                <h4 class="font-black text-xl mb-6 text-slate-900 flex items-center text-left">
+                                    <span class="w-1.5 h-6 bg-pink-500 mr-3 rounded-full"></span>허가사항
+                                </h4>
+                                <ul class="space-y-5 text-[14px] text-left">
+                                    <li class="flex items-start">
+                                        <span class="bg-pink-50 text-pink-600 h-6 w-6 rounded-full flex items-center justify-center shrink-0 mr-3 font-bold text-xs italic">01</span>
+                                        <span class="leading-relaxed">최소 30초간 유지되는 주기적인 자궁수축이 30분당 4회 이상의 빈도로 발생</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-pink-50 text-pink-600 h-6 w-6 rounded-full flex items-center justify-center shrink-0 mr-3 font-bold text-xs italic">02</span>
+                                        <span class="leading-relaxed">1~3cm 경부 확장(초산 0~3cm) 및 50% 이상의 소실 확인</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="bg-pink-50 text-pink-600 h-6 w-6 rounded-full flex items-center justify-center shrink-0 mr-3 font-bold text-xs italic">03</span>
+                                        <span class="leading-relaxed">18세 이상, 임신주수 24~33주, 태아 심박동이 정상인 경우</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                                <h4 class="font-black text-lg mb-4 text-purple-900 italic text-left">급여 인정 주기</h4>
+                                <p class="text-[15px] leading-relaxed mb-4 text-left">
+                                    기존 최대 3주기에서 <span class="text-pink-600 font-bold underline decoration-pink-200 decoration-4 underline-offset-4 text-lg">최대 4주기</span>까지 급여 범위가 대폭 확대되었습니다.
+                                </p>
+                                <div class="p-4 bg-white rounded-xl border border-pink-100">
+                                    <p class="text-xs text-pink-600 font-bold text-left">
+                                        ※ 허가사항 내 5주기부터 100/100 본인부담 적용 가능
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-black text-xl mb-6 text-slate-900 flex items-center text-left">
+                                <span class="w-1.5 h-6 bg-purple-500 mr-3 rounded-full"></span>투여 방법 (3-Step Administration)
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="bg-slate-900 text-white p-6 rounded-[2rem] text-center shadow-lg relative overflow-hidden group hover:scale-105 transition-transform">
+                                    <div class="font-bold text-pink-400 mb-2 text-xs italic text-center">STEP 1. Bolus</div>
+                                    <div class="text-3xl font-black mb-1 text-center">0.9 ml</div>
+                                    <div class="text-[10px] text-slate-500 uppercase tracking-widest text-center">1 Minute Injection</div>
+                                </div>
+                                <div class="bg-purple-900 text-white p-6 rounded-[2rem] text-center shadow-lg relative overflow-hidden group hover:scale-105 transition-transform">
+                                    <div class="font-bold text-pink-300 mb-2 text-xs italic text-center">STEP 2. Loading</div>
+                                    <div class="text-3xl font-black mb-1 text-center">24 ml/hr</div>
+                                    <div class="text-[10px] text-purple-400 uppercase tracking-widest text-center">3 Hours Infusion</div>
+                                </div>
+                                <div class="bg-pink-600 text-white p-6 rounded-[2rem] text-center shadow-lg relative overflow-hidden group hover:scale-105 transition-transform">
+                                    <div class="font-bold text-white/70 mb-2 text-xs italic text-center">STEP 3. Maintenance</div>
+                                    <div class="text-3xl font-black mb-1 text-center">8 ml/hr</div>
+                                    <div class="text-[10px] text-pink-300 uppercase tracking-widest text-center">Up to 45 Hours</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: 이전 버전 의료비 지원 상세 적용 -->
+    <div id="modal-support" class="modal" onclick="handleOutsideClick(event, 'modal-support')">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl relative border border-slate-100 overflow-hidden transform scale-95 transition-transform duration-300">
+                <button onclick="closeModal('modal-support')" class="absolute top-6 right-6 text-slate-300 hover:text-pink-600 text-4xl transition z-50">&times;</button>
+                <div class="p-10 modal-content text-left">
+                    <h3 class="text-2xl font-black mb-8 text-pink-600 border-b-2 border-pink-50 pb-4 flex items-center text-left">
+                        <svg class="w-8 h-8 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        고위험 임산부 의료비 지원 제도
+                    </h3>
+                    <div class="space-y-8">
+                        <div class="bg-gradient-to-r from-purple-900 to-purple-800 p-8 rounded-3xl text-white shadow-inner text-left animate-pulse-soft">
+                            <p class="text-purple-300 text-sm font-bold mb-2 uppercase tracking-widest text-left">Maximum Support</p>
+                            <h4 class="text-3xl font-black mb-3 text-left">1인당 최대 300만원</h4>
+                            <p class="text-purple-200 text-sm leading-relaxed opacity-90 text-left">진료비 중 전액본인부담금 및 비급여 진료비의 90%를 국가에서 지원합니다. (고위험 임신 질환 진단 및 입원 치료 시)</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-black mb-4 text-slate-800 flex items-center italic text-left">
+                                <span class="bg-pink-100 text-pink-600 px-2 py-0.5 rounded text-xs mr-2">Target</span>
+                                주요 지원 대상 (19대 질환)
+                            </h4>
+                            <div class="grid grid-cols-2 gap-3 text-left">
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-sm font-bold text-slate-700 hover:bg-white hover:border-pink-200 hover:shadow-md transition cursor-default text-center">조기진통 (O60)</div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-sm font-bold text-slate-700 hover:bg-white hover:border-pink-200 hover:shadow-md transition cursor-default text-center">분만출혈 (O67, O72)</div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-sm font-bold text-slate-700 hover:bg-white hover:border-pink-200 hover:shadow-md transition cursor-default text-center">다태임신 (O30, O31)</div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-sm font-bold text-slate-700 hover:bg-white hover:border-pink-200 hover:shadow-md transition cursor-default text-center">임신중독증 (O14, O15)</div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-sm font-bold text-slate-700 hover:bg-white hover:border-pink-200 hover:shadow-md transition cursor-default text-center">전치태반 (O44)</div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-sm font-bold text-slate-700 hover:bg-white hover:border-pink-200 hover:shadow-md transition cursor-default text-center">경부무력증 (O34.3)</div>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 text-center">
+                            <p class="text-[11px] text-slate-400 italic font-medium">※ 거주지 관할 보건소 또는 온라인 'e보건소'를 통해 신청 가능합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Scroll Reveal Animation Logic
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Modal Functions
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            const content = modal.querySelector('.bg-white');
+            modal.style.display = 'block';
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                content.style.transform = 'scale(1)';
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            const content = modal.querySelector('.bg-white');
+            if (!modal) return;
+            modal.style.opacity = '0';
+            content.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        function handleOutsideClick(event, id) {
+            if (event.target.id === id) closeModal(id);
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                const openModals = document.querySelectorAll('.modal[style*="display: block"]');
+                openModals.forEach(modal => closeModal(modal.id));
+            }
+        });
+    </script>
+</body>
+</html>
